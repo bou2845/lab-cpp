@@ -1,0 +1,41 @@
+#ifndef COMPLEX_H
+#define COMPLEX_H
+
+#include <iostream>
+
+/**
+ * @class Complex
+ * @brief Représente un nombre complexe avec une partie réelle et une partie imaginaire
+ */
+class Complex {
+private:
+    double real;
+    double imag;
+
+public:
+    // Constructeur par défaut
+    Complex();
+
+    // Constructeur à partir de deux réels
+    Complex(double r, double i);
+
+    // Constructeur par recopie
+    Complex(const Complex& copie);
+
+    // Opérateur d'affectation
+    Complex& operator=(const Complex& other_complex);
+
+    // Getters 
+    double getReal() const;
+    double getImag() const;
+    double getModule() const;
+    double getArgument() const;
+
+    // Affichage
+    void print() const;
+
+    // Echange
+    void swap();
+};
+
+#endif
