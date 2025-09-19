@@ -24,7 +24,10 @@ public:
 
     // Opérateur d'affectation
     Complex& operator=(const Complex& other_complex);
-
+    // Opérateurs +-*
+    Complex operator+(const Complex& c) const;
+    Complex operator-(const Complex& c) const;
+    Complex operator*(const Complex& c) const;
     // Getters 
     double getReal() const;
     double getImag() const;

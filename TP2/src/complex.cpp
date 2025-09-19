@@ -1,4 +1,4 @@
-#include "complex.h"
+#include "../include/complex.h"
 #include <cmath>
 
 // Constructeur par défaut
@@ -18,6 +18,24 @@ Complex& Complex::operator=(const Complex& other_complex) {
     }
     return *this;
 }
+
+// Opérateur d'addition 
+Complex Complex::operator+(const Complex& c) const {
+    return Complex(real + c.real, imag + c.imag);
+}
+
+// Opérateur de multiplication 
+Complex Complex::operator*(const Complex& c) const {
+    double real_part = real * c.real - imag * c.imag;
+    double imag_part = real * c.imag + imag * c.real;
+    return Complex(real_part, imag_part);
+}
+
+// Opérateur de soustraction 
+Complex Complex::operator-(const Complex& c) const {
+    return Complex(real - c.real, imag - c.imag);
+}
+
 
 // Getters
 double Complex::getReal() const {

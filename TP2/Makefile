@@ -1,26 +1,37 @@
+# Compiler and flags
 CXX      := g++
-WARN     := -W -Wall
-CXXFLAGS := $(WARN) -ansi -pedantic
+CPPFLAGS := -Iinclude
+CXXFLAGS := -Wall -Wextra -pedantic -g
+LDFLAGS  :=
 
-TARGET := complex
-SRC   := main.cpp complex.cpp
-OBJ   := $(SRC:.cpp=.o)
+# Directories
+SRC_DIR   := src
+OBJ_DIR   := obj
+BIN_DIR   := bin
 
-DEPFLAGS := -MMD -MP
-DEPS     := $(OBJ:.o=.d)
+# Targets
+TARGETS   := complex
 
-all: $(TARGET)
+# Source files
+SRC_FILES := $(wildcard $(SRC_DIR)/*.cpp $(SRC_DIR)/*/*.cpp)
+OBJ_FILES := $(patsubst $(SRC_DIR)/%.cpp, $(OBJ_DIR)/%.o, $(SRC_FILES))
 
-$(TARGET): $(OBJ)
-	$(CXX) $(CXXFLAGS) $^ -o $@
+# Phony targets
+.PHONY: all clean
 
-%.o: %.cpp
-	$(CXX) $(CXXFLAGS) $(DEPFLAGS) -c $< -o $@
+# Default target
+all: $(TARGETS)
 
+# Create the complex target
+complex: $(OBJ_FILES)
+	@test -d "$(BIN_DIR)" || mkdir -p "$(BIN_DIR)"
+	$(CXX) -o $(BIN_DIR)/$@ $^ $(LDFLAGS)
+
+# Compile individual object files from source
+$(OBJ_DIR)/%.o: $(SRC_DIR)/%.cpp
+	@test -d "$(dir $@)" || mkdir -p "$(dir $@)"
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -c $< -o $@
+
+# Clean up build artifacts
 clean:
-	$(RM) $(OBJ) $(DEPS) $(TARGET)
-
-run: $(TARGET)
-	./$(TARGET)
-
--include $(DEPS)
+	rm -rf $(OBJ_DIR) $(BIN_DIR)
