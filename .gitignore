@@ -1,0 +1,21 @@
+# === Dossiers de build générés dans chaque TP ===
+**/bin/
+**/obj/
+
+# === Fichiers objets et exécutables ===
+*.o
+*.out
+*.exe
+
+# === Fichiers Make ===
+*.d
+
+# === Debug et temporaires ===
+*.log
+*.tmp
+*~
+*.swp
+*.dSYM/
+
+# === IDE ===
+.vscode/
