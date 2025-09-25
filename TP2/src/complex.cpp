@@ -1,14 +1,28 @@
 #include "../include/complex.h"
 #include <cmath>
 
+#define DEBUG
+
 // Constructeur par défaut
-Complex::Complex() : real(0.0), imag(0.0) {}
+Complex::Complex() : real(0.0), imag(0.0) {
+    #ifdef DEBUG
+        std::cout << "+++Complex()," << this << std::endl;
+    #endif
+}
 
 // Constructeur à partir de deux réels
-Complex::Complex(double r, double i) : real(r), imag(i) {}
+Complex::Complex(double r, double i) : real(r), imag(i) {
+    #ifdef DEBUG
+        std::cout << "+++Complex(" << r << "," << i << ")," << this << std::endl;
+    #endif
+}
 
 // Constructeur par recopie
-Complex::Complex(const Complex& copie) : real(copie.real), imag(copie.imag) {}
+Complex::Complex(const Complex& copie) : real(copie.real), imag(copie.imag) {
+    #ifdef DEBUG
+        std::cout << "rrrComplex(" << real << "+i." << imag << ")," << &copie << std::endl;
+    #endif
+}
 
 // Opérateur d'affectation
 Complex& Complex::operator=(const Complex& other_complex) {
@@ -16,6 +30,9 @@ Complex& Complex::operator=(const Complex& other_complex) {
         real = other_complex.real;
         imag = other_complex.imag;
     }
+    #ifdef DEBUG
+        std::cout << "op=Complex(" << real << "+i." << imag << ")," << &other_complex << std::endl;
+    #endif
     return *this;
 }
 
@@ -24,7 +41,7 @@ Complex Complex::operator+(const Complex& c) const {
     return somme(*this, c);
 }
 
-// Opérateur de multiplication 
+// Opérateur de multiplication  
 Complex Complex::operator*(const Complex& c) const {
     return produit(*this, c);
 }
