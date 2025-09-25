@@ -21,19 +21,17 @@ Complex& Complex::operator=(const Complex& other_complex) {
 
 // Opérateur d'addition 
 Complex Complex::operator+(const Complex& c) const {
-    return Complex(real + c.real, imag + c.imag);
+    return somme(*this, c);
 }
 
 // Opérateur de multiplication 
 Complex Complex::operator*(const Complex& c) const {
-    double real_part = real * c.real - imag * c.imag;
-    double imag_part = real * c.imag + imag * c.real;
-    return Complex(real_part, imag_part);
+    return produit(*this, c);
 }
 
 // Opérateur de soustraction 
 Complex Complex::operator-(const Complex& c) const {
-    return Complex(real - c.real, imag - c.imag);
+    return difference(*this, c);
 }
 
 
@@ -64,4 +62,20 @@ void Complex::swap() {
     double buff = real;
     real = imag;
     imag = buff; 
+}
+
+// Fonctions non membres
+Complex somme(const Complex& a, const Complex& b) {
+    return Complex(a.getReal() + b.getReal(), a.getImag() + b.getImag());
+}
+
+Complex difference(const Complex& a, const Complex& b) {
+    return Complex(a.getReal() - b.getReal(), a.getImag() - b.getImag());
+}
+
+Complex produit(const Complex& a, const Complex& b) {
+    return Complex(
+        a.getReal() * b.getReal() - a.getImag() * b.getImag(),
+        a.getReal() * b.getImag() + a.getImag() * b.getReal()
+    );
 }

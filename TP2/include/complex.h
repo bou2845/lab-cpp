@@ -41,4 +41,9 @@ public:
     void swap();
 };
 
+// Fonctions non membres
+Complex somme(const Complex& a, const Complex& b);
+Complex difference(const Complex& a, const Complex& b);
+Complex produit(const Complex& a, const Complex& b);
+
 #endif
