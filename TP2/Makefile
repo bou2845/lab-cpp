@@ -26,11 +26,14 @@ all: $(TARGETS)
 complex: $(OBJ_FILES)
 	@test -d "$(BIN_DIR)" || mkdir -p "$(BIN_DIR)"
 	$(CXX) -o $(BIN_DIR)/$@ $^ $(LDFLAGS)
-
+	
+simpleTest: obj/complex.o obj/simpleTest.o
+	$(CXX) $(CXXFLAGS) $^ -o bin/simpleTest -fno-elide-constructors
 # Compile individual object files from source
 $(OBJ_DIR)/%.o: $(SRC_DIR)/%.cpp
 	@test -d "$(dir $@)" || mkdir -p "$(dir $@)"
 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -c $< -o $@
+
 
 # Clean up build artifacts
 clean:

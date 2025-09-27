@@ -48,5 +48,9 @@ public:
 Complex somme(const Complex& a, const Complex& b);
 Complex difference(const Complex& a, const Complex& b);
 Complex produit(const Complex& a, const Complex& b);
+Complex normalized(const Complex& a);
+void rotate(Complex& a, double angle);
+Complex maxModule(const Complex& a, const Complex& b);
+void fillRootsOfUnity(Complex* racines, int n);
 
 #endif

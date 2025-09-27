@@ -103,3 +103,28 @@ Complex produit(const Complex& a, const Complex& b) {
         a.getReal() * b.getImag() + a.getImag() * b.getReal()
     );
 }
+
+Complex normalized(const Complex& a) {
+    double mod = a.getModule();
+    if (mod == 0) {
+        return Complex(0, 0); // Retourne le complexe nul si le module est nul
+    }
+    return Complex(a.getReal() / mod, a.getImag() / mod);
+}
+
+void rotate(Complex& a, double angle) {
+    double r = a.getModule();
+    double arg = a.getArgument();
+    a = Complex(r * cos(arg + angle), r * sin(arg + angle));
+}
+
+Complex maxModule(const Complex& a, const Complex& b) {
+    return (a.getModule() >= b.getModule()) ? a : b;
+}
+
+void fillRootsOfUnity(Complex* racines, int n) {
+    for (int k = 0; k < n; ++k) {
+        double angle = 2 * M_PI * k / n;
+        racines[k] = Complex(cos(angle), sin(angle));
+    }
+}
