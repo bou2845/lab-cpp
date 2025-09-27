@@ -22,6 +22,9 @@ public:
     // Constructeur par recopie
     Complex(const Complex& copie);
 
+    // Destructeur
+    ~Complex();
+    
     // Opérateur d'affectation
     Complex& operator=(const Complex& other_complex);
     // Opérateurs +-*

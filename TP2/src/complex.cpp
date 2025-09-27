@@ -24,6 +24,13 @@ Complex::Complex(const Complex& copie) : real(copie.real), imag(copie.imag) {
     #endif
 }
 
+// Destructeur
+Complex::~Complex() {
+    #ifdef DEBUG
+        std::cout << "---Complex(" << real << "+i." << imag << ")," << this << std::endl;
+    #endif
+}
+
 // Opérateur d'affectation
 Complex& Complex::operator=(const Complex& other_complex) {
     if (this != &other_complex) {

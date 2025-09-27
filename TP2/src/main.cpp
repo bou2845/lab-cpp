@@ -43,6 +43,14 @@ int main() {
 
     c4.swap();
     c4.print();
-
+    
+    c1.~Complex();
+    c2.~Complex();
+    c3.~Complex();
+    c4.~Complex();
+    c5.~Complex();
+    c6.~Complex();
+    c7.~Complex();
+    
     return 0;
 }
