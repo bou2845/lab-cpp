@@ -107,7 +107,7 @@ Complex produit(const Complex& a, const Complex& b) {
 Complex normalized(const Complex& a) {
     double mod = a.getModule();
     if (mod == 0) {
-        return Complex(0, 0); // Retourne le complexe nul si le module est nul
+        return Complex(0, 0); 
     }
     return Complex(a.getReal() / mod, a.getImag() / mod);
 }
