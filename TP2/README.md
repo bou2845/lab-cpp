@@ -6,6 +6,7 @@
 - **Année** : 2025-2026  
 
 ## Contenu du dossier
+    .
     ├── include
     │   └── complex.h
     ├── Makefile
@@ -14,7 +15,6 @@
         ├── complex.cpp
         ├── main.cpp
         └── simpleTest.cpp
-
 
 ## Réponses aux questions
 
@@ -27,7 +27,6 @@
 #### Question 5
     La meilleure méthode serait de définir un constructeur dont la partie imaginaire est égale à 0. 
     Dans ce cas, le double appelé serait remplacé par un imaginaire dont la partie imaginaire est nulle. 
-
 
 ### 3 Arguments, retour de fonction et références
 

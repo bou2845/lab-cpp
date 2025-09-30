@@ -14,7 +14,8 @@ TARGETS   := complex
 
 # Source files
 SRC_FILES := $(wildcard $(SRC_DIR)/*.cpp $(SRC_DIR)/*/*.cpp)
-OBJ_FILES := $(patsubst $(SRC_DIR)/%.cpp, $(OBJ_DIR)/%.o, $(SRC_FILES))
+COMMON_SRC := $(filter-out $(SRC_DIR)/main.cpp $(SRC_DIR)/simpleTest.cpp, $(SRC_FILES))
+COMMON_OBJ := $(patsubst $(SRC_DIR)/%.cpp, $(OBJ_DIR)/%.o, $(COMMON_SRC))
 
 # Phony targets
 .PHONY: all clean
@@ -22,13 +23,16 @@ OBJ_FILES := $(patsubst $(SRC_DIR)/%.cpp, $(OBJ_DIR)/%.o, $(SRC_FILES))
 # Default target
 all: $(TARGETS)
 
-# Create the complex target
-complex: $(OBJ_FILES)
+#
+complex: $(COMMON_OBJ) obj/main.o
 	@test -d "$(BIN_DIR)" || mkdir -p "$(BIN_DIR)"
 	$(CXX) -o $(BIN_DIR)/$@ $^ $(LDFLAGS)
-	
-simpleTest: obj/complex.o obj/simpleTest.o
+
+#
+simpleTest: $(COMMON_OBJ) obj/simpleTest.o
+	@test -d "$(BIN_DIR)" || mkdir -p "$(BIN_DIR)"
 	$(CXX) $(CXXFLAGS) $^ -o bin/simpleTest -fno-elide-constructors
+
 # Compile individual object files from source
 $(OBJ_DIR)/%.o: $(SRC_DIR)/%.cpp
 	@test -d "$(dir $@)" || mkdir -p "$(dir $@)"

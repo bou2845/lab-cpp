@@ -14,7 +14,7 @@ Complex foo ( Complex a , Complex b )
     Complex z1 (0 ,0);
     Complex z2 (1 ,1);
     Complex z3 (2 ,2);
-    std :: cout << " Calling foo ()\ n ";
+    std :: cout << "Calling foo ()\n";
     z3 = foo ( z1 , z2 );
-    std :: cout << " End of main ()\ n " ;
+    std :: cout << "End of main ()\n" ;
  }
