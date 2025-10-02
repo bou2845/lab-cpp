@@ -23,10 +23,12 @@ public:
     
     // Déstructeur 
     ~Matrix();
+
+    // Affichage
+    void print(std::ostream& out) const;
+
+    //Surcharge << 
+    friend std::ostream& operator <<(std::ostream& out, const Matrix& mat);
 };
 
-
-
-
-
-#endif MATRIX_H
+#endif

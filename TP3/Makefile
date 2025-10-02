@@ -14,7 +14,7 @@ TARGETS   := matrix
 
 # Source files
 SRC_FILES := $(wildcard $(SRC_DIR)/*.cpp $(SRC_DIR)/*/*.cpp)
-COMMON_OBJ := $(patsubst $(SRC_DIR)/%.cpp, $(OBJ_DIR)/%.o, $(COMMON_SRC))
+OBJ_FILES := $(patsubst $(SRC_DIR)/%.cpp, $(OBJ_DIR)/%.o, $(SRC_FILES))
 
 # Phony targets
 .PHONY: all clean
@@ -23,7 +23,7 @@ COMMON_OBJ := $(patsubst $(SRC_DIR)/%.cpp, $(OBJ_DIR)/%.o, $(COMMON_SRC))
 all: $(TARGETS)
 
 #
-matrix: $(COMMON_OBJ) obj/main.o
+matrix: $(OBJ_FILES) obj/main.o
 	@test -d "$(BIN_DIR)" || mkdir -p "$(BIN_DIR)"
 	$(CXX) -o $(BIN_DIR)/$@ $^ $(LDFLAGS)
 

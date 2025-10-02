@@ -14,3 +14,23 @@ Matrix::Matrix(int rows, int cols): rows(rows), cols(cols), data(nullptr) {
 Matrix::~Matrix() {
 }
 
+void Matrix::print(std::ostream& out) const {
+    if (rows == 0 || cols == 0) {
+        out << "[Matrice Vide]\n";
+    } else {
+        out << "[";
+        for (int i = 0; i < rows; i++) {
+            out << (i==0?"":", ")  << "[";
+            for (int j = 0; j < cols; j++) {
+                out << (j==0?"":", ") << data[i * rows + j];
+            }
+            out << "]";
+        }
+        out << "]\n";
+    }
+}
+
+std::ostream& operator <<(std::ostream& out, const Matrix& mat) {
+    mat.print(out);
+    return out;
+}
