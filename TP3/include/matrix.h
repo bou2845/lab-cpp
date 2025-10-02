@@ -16,6 +16,9 @@ private:
 
 public:
     // Constructeur par défaut
+    Matrix();
+
+
     Matrix(int rows, int cols);
     
     // Déstructeur 

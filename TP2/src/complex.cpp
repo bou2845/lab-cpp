@@ -13,7 +13,8 @@ Complex::Complex() : real(0.0), imag(0.0) {
 // Constructeur à partir de deux réels
 Complex::Complex(double r, double i) : real(r), imag(i) {
     #ifdef DEBUG
-        std::cout << "+++Complex(" << r << "," << i << ")," << this << std::endl;
+      
+  std::cout << "+++Complex(" << r << "," << i << ")," << this << std::endl;
     #endif
 }
 
