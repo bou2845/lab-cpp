@@ -3,10 +3,19 @@
 Matrix::Matrix(): rows(0), cols(0), data(nullptr) {
 };
 
-Matrix::Matrix(int rows, int cols): rows(rows), cols(cols), data(nullptr) {
+Matrix::Matrix(const int rows,const int cols): rows(rows), cols(cols), data(nullptr) {
     if (rows > 0 && cols > 0){
         data = new double[rows*cols]{0};
 
+    };
+};
+
+Matrix::Matrix(const int rows,const int cols,const double* data): rows(rows), cols(cols), data(nullptr) {
+    if (rows > 0 && cols > 0){
+        this->data = new double[rows*cols];
+        for (int i = 0; i < rows*cols; i++){
+            this->data[i] = data[i];
+        }
     };
 };
 

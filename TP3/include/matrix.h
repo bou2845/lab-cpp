@@ -19,8 +19,10 @@ public:
     Matrix();
 
 
-    Matrix(int rows, int cols);
+    Matrix(const int rows,const int cols);
     
+    Matrix(const int rows,const int cols,const double* data);
+
     // Déstructeur 
     ~Matrix();
 
