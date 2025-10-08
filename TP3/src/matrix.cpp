@@ -50,10 +50,21 @@ Matrix& Matrix::operator=(const Matrix& other_matrix) {
     return *this;
 }
 
-Matrix& Matrix::operator=(Matrix&& other) {
-    
+Matrix& Matrix::operator=(Matrix&& other)  {
+    if (this != &other) {
+        delete[] data;           
+        data = other.data;       
+        
+        rows = other.rows;
+        cols = other.cols;
+        
+        other.rows = 0;          
+        other.cols = 0;
+        
+        other.data = nullptr;    
+    }
+    return *this;
 }
-
 void Matrix::print(std::ostream& out) const {
     if (rows == 0 || cols == 0) {
         out << "[Matrice Vide]\n";
