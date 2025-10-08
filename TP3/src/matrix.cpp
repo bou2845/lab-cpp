@@ -25,8 +25,33 @@ Matrix::Matrix(const Matrix& copie) : rows(copie.rows), cols(copie.cols) {
     std::memcpy(data, copie.data, rows * cols * sizeof(double));
 };
 
-// Destructeur
+Matrix::Matrix(Matrix&& other) : rows(other.rows), cols(other.cols), data(other.data) {
+    other.rows = 0;
+    other.cols = 0;
+    other.data = nullptr;
+}
+
 Matrix::~Matrix() {
+}
+
+Matrix& Matrix::operator=(const Matrix& other_matrix) {
+    if (this == &other_matrix)
+        return *this;
+
+    delete[] data;
+
+    rows = other_matrix.rows;
+    cols = other_matrix.cols;
+
+    data = new double[rows * cols];
+
+    std::memcpy(data, other_matrix.data, rows * cols * sizeof(double));
+
+    return *this;
+}
+
+Matrix& Matrix::operator=(Matrix&& other) {
+    
 }
 
 void Matrix::print(std::ostream& out) const {

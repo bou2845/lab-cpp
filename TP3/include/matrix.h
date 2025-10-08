@@ -27,14 +27,23 @@ public:
     // Constructeur par recopie
     Matrix(const Matrix& copie);
 
+    // Constructeur par déplacement
+    Matrix(Matrix&& other);
+
     // Déstructeur 
     ~Matrix();
+
+    // Opérateur d'affectation
+    Matrix& operator=(const Matrix& other_matrix);
+
+    // Opérateur d'affectation par déplacement
+    Matrix& operator=(Matrix&& other);
 
     // Affichage
     void print(std::ostream& out) const;
 
     // Surcharge << 
-    friend std::ostream& operator <<(std::ostream& out, const Matrix& mat);
+    friend std::ostream& operator<<(std::ostream& out, const Matrix& mat);
 };
 
 #endif
