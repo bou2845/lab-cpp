@@ -21,13 +21,16 @@ public:
 
     Matrix(int rows, int cols);
     
+    // Constructeur par recopie
+    Matrix(const Matrix& copie);
+
     // Déstructeur 
     ~Matrix();
 
     // Affichage
     void print(std::ostream& out) const;
 
-    //Surcharge << 
+    // Surcharge << 
     friend std::ostream& operator <<(std::ostream& out, const Matrix& mat);
 };
 
