@@ -18,10 +18,14 @@ public:
     // Constructeur par défaut
     Matrix();
 
-
+    // Constructeur vide 
     Matrix(const int rows,const int cols);
     
+    // Constructeur à partir d'un tableau
     Matrix(const int rows,const int cols,const double* data);
+
+    // Constructeur par recopie
+    Matrix(const Matrix& copie);
 
     // Déstructeur 
     ~Matrix();
@@ -29,7 +33,7 @@ public:
     // Affichage
     void print(std::ostream& out) const;
 
-    //Surcharge << 
+    // Surcharge << 
     friend std::ostream& operator <<(std::ostream& out, const Matrix& mat);
 };
 

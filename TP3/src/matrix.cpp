@@ -1,3 +1,4 @@
+#include <cstring> 
 #include "../include/matrix.h"
 
 Matrix::Matrix(): rows(0), cols(0), data(nullptr) {
@@ -17,6 +18,11 @@ Matrix::Matrix(const int rows,const int cols,const double* data): rows(rows), co
             this->data[i] = data[i];
         }
     };
+};
+
+Matrix::Matrix(const Matrix& copie) : rows(copie.rows), cols(copie.cols) {
+    data = new double[rows * cols];
+    std::memcpy(data, copie.data, rows * cols * sizeof(double));
 };
 
 // Destructeur
