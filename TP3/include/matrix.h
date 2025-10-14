@@ -42,8 +42,26 @@ public:
     // Affichage
     void print(std::ostream& out) const;
 
-    // Surcharge << 
-    friend std::ostream& operator<<(std::ostream& out, const Matrix& mat);
+    
+
+    // operateur []
+    double* operator[](const int index);
+
+    // + binaire
+    Matrix operator+(const Matrix& other) const;
+
+    // - binaire
+    Matrix operator-(const Matrix& other) const;
+
+    // - unaire
+    Matrix operator-() const;
+
+    // *
+    friend Matrix operator*(const Matrix& a, const Matrix& b);
+
+
 };
 
+// Surcharge << 
+std::ostream& operator<<(std::ostream& out, const Matrix& mat);
 #endif

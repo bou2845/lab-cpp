@@ -85,3 +85,61 @@ std::ostream& operator <<(std::ostream& out, const Matrix& mat) {
     mat.print(out);
     return out;
 }
+
+
+double* Matrix::operator[](const int index) {
+    if (index < 0 || index >= rows) {
+        throw std::out_of_range("Index hors limites");
+    }
+    return &data[index * cols];
+}
+
+Matrix Matrix::operator+(const Matrix& other) const {
+    if (rows != other.rows || cols != other.cols) {
+        throw std::invalid_argument("Matrices de tailles différentes");
+    }
+
+    Matrix result(rows, cols);
+    for (int i = 0; i < rows * cols; i++) {
+        result.data[i] = data[i] + other.data[i];
+    }
+    return result;
+}
+
+
+Matrix Matrix::operator-(const Matrix& other) const {
+    if (rows != other.rows || cols != other.cols) {
+        throw std::invalid_argument("Matrices de tailles différentes");
+    }
+
+    Matrix result(rows, cols);
+    for (int i = 0; i < rows * cols; i++) {
+        result.data[i] = data[i] - other.data[i];
+    }
+    return result;
+}
+
+Matrix Matrix::operator-() {
+    Matrix result(rows, cols);
+    for (int i = 0; i < rows * cols; i++) {
+        result.data[i] = -data[i];
+    }
+    return result;
+}
+
+Matrix operator*(const Matrix& a, const Matrix& b) {
+    if (a.cols != b.rows) {
+        throw std::invalid_argument("Matrices non compatibles pour la multiplication");
+    }
+
+    Matrix result(a.rows, b.cols);
+    for (int i = 0; i < a.rows; i++) {
+        for (int j = 0; j < b.cols; j++) {
+            result.data[i * b.cols + j] = 0;
+            for (int k = 0; k < a.cols; k++) {
+                result.data[i * b.cols + j] += a.data[i * a.cols + k] * b.data[k * b.cols + j];
+            }
+        }
+    }
+    return result;
+}

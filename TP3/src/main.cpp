@@ -33,6 +33,9 @@ int main() {
     M7 = Matrix(2, 2, values);  // affectation depuis rvalue
     std::cout << "M7 (après affectation depuis un temporaire):\n" << M7;
 
+    std::cout << "\n=== Test 8 : Opérateur d'accès [] ===\n";
+    M3[0][1] = 10.0;  // Modifier un élément
+    std::cout << "M3 après modification de l'élément (0,1) :\n" << M3;
     std::cout << "\n=== Fin des tests ===\n";
     return 0;
 }
