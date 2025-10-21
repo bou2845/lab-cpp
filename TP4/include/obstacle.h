@@ -9,7 +9,7 @@
  */
 class Obstacle {
     private:
-        bool isOrphan = true; // Indique si le compteur est orphelin
+        bool _isOrphan = true; // Indique si le compteur est orphelin
     public:
         Obstacle() = default;
         virtual void receivesPuck() = 0;

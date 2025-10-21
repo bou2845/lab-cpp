@@ -1,9 +1,9 @@
 #include    "launcher.h"
 
-Launcher::Launcher(Obstacle* obstacle) : obstacle(obstacle) {
-    obstacle->adopt();
+Launcher::Launcher(Obstacle* next) : _next(next) {
+    _next->adopt();
 }
 
 void Launcher::launch() {
-    obstacle->receivesPuck();
+    _next->receivesPuck();
 }

@@ -10,9 +10,9 @@
 
 class Launcher {
 private:
-    Obstacle* obstacle;
+    Obstacle* _next;
 public:
-    Launcher(Obstacle* obstacle);
+    Launcher(Obstacle* next);
     void launch();
     Launcher(const Launcher&) = delete;
     Launcher& operator=(const Launcher&) = delete;

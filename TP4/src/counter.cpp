@@ -1,18 +1,18 @@
 #include "counter.h"
 
-Counter::Counter(Obstacle* next) : next(next){
+Counter::Counter(Obstacle* next) : _next(next){
     if (next != nullptr) {
-        next->adopt();
+        _next->adopt();
     }
 }
 
 void Counter::receivesPuck() {
-    count++;
+    _count++;
 }
 int Counter::getCount() const {
-    return count;
+    return _count;
 }
 void Counter::reset() {
-    count = 0;
+    _count = 0;
 }
 

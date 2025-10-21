@@ -9,8 +9,8 @@
  */
 class Counter : public Obstacle{
     private:
-        int count = 0;
-        Obstacle *next;
+        int _count = 0;
+        Obstacle *_next;
     public:
         Counter(Obstacle* next);
         Counter(const Counter&) = delete;

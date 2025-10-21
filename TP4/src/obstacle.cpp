@@ -1,9 +1,9 @@
 #include "obstacle.h"
 
 bool Obstacle::Obstacle::IsOrphan() const {
-    return isOrphan;
+    return _isOrphan;
 }
 
 void Obstacle::adopt() {
-    isOrphan = false;
+    _isOrphan = false;
 }
