@@ -10,7 +10,9 @@
 class Counter : public Obstacle{
     private:
         int count = 0;
+        Obstacle *next;
     public:
+        Counter(Obstacle* next);
         Counter(const Counter&) = delete;
         Counter& operator=(const Counter&) = delete;
         void receivesPuck() override;

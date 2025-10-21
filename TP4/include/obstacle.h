@@ -2,7 +2,6 @@
 #define OBSTACLE_H
 
 #include <iostream>
-#include "counter.h"
 
 /**
  * @class Obstacle
@@ -12,6 +11,7 @@ class Obstacle {
     private:
         bool isOrphan = true; // Indique si le compteur est orphelin
     public:
+        Obstacle() = default;
         virtual void receivesPuck() = 0;
         bool IsOrphan() const; 
         void adopt();
