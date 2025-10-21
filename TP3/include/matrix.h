@@ -42,10 +42,11 @@ public:
     // Affichage
     void print(std::ostream& out) const;
 
-    
-
     // operateur []
     double* operator[](const int index);
+
+    // operateur ()
+    double & operator()(int i, int j) const;
 
     // + binaire
     Matrix operator+(const Matrix& other) const;
@@ -59,7 +60,14 @@ public:
     // *
     friend Matrix operator*(const Matrix& a, const Matrix& b);
 
+    // Opérateur >> 
+    // ????
 
+    // test Matrice Carré
+    [[nodiscard]] bool IsSquared() const;
+
+    // transposé une matrice
+    void transpose();
 };
 
 // Surcharge << 

@@ -32,6 +32,7 @@ Matrix::Matrix(Matrix&& other) : rows(other.rows), cols(other.cols), data(other.
 }
 
 Matrix::~Matrix() {
+    delete[] data;
 }
 
 Matrix& Matrix::operator=(const Matrix& other_matrix) {
@@ -73,7 +74,7 @@ void Matrix::print(std::ostream& out) const {
         for (int i = 0; i < rows; i++) {
             out << (i==0?"":", ")  << "[";
             for (int j = 0; j < cols; j++) {
-                out << (j==0?"":", ") << data[i * rows + j];
+                out << (j==0?"":", ") << data[i * cols + j];
             }
             out << "]";
         }
@@ -92,6 +93,14 @@ double* Matrix::operator[](const int index) {
         throw std::out_of_range("Index hors limites");
     }
     return &data[index * cols];
+}
+
+double & Matrix::operator()(const int i, const int j) const {
+    if(i<0 ||(i > rows-1 && j > cols-1))
+    {
+        throw std::out_of_range("Index out of bounds");
+    }
+    return data[i*cols+j];
 }
 
 Matrix Matrix::operator+(const Matrix& other) const {
@@ -119,7 +128,7 @@ Matrix Matrix::operator-(const Matrix& other) const {
     return result;
 }
 
-Matrix Matrix::operator-() {
+Matrix Matrix::operator-() const {
     Matrix result(rows, cols);
     for (int i = 0; i < rows * cols; i++) {
         result.data[i] = -data[i];
@@ -142,4 +151,18 @@ Matrix operator*(const Matrix& a, const Matrix& b) {
         }
     }
     return result;
+}
+
+bool Matrix::IsSquared() const {
+    return rows == cols ;
+}
+
+void Matrix::transpose() {
+    if (rows != cols)
+        throw std::out_of_range("Matrix transpose not allowed");
+    for (int i = 0; i < rows; i++) {
+        for (int j = i + 1; j < cols; j++) {
+            std::swap(data[i * cols + j], data[j * cols + i]);
+        }
+    }
 }
