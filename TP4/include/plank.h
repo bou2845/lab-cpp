@@ -2,8 +2,10 @@
 #define PLANK_H
 
 #include <iostream>
+#include <vector>
 #include "launcher.h"
-#include "obstacle.h"
+#include "counter.h"
+#include "nail.h"
 
 /**
  * @class Plank
@@ -12,9 +14,17 @@
 class Plank
 {
 private:
-    Obstacle* obstacles;
-    Launcher launcher;
+    Obstacle* _obstacles;
+    Launcher* _launcher;
+    int _nbCounters;
+    Counter** _counters;
+    Counter* _lastCounter;
 public:
+    Plank(int nbCounters);
+    ~Plank();
+    void getResult();
+    void createObstacles();
+    void createNails(int const nbFils, Obstacle** Fils);
     Plank(const Plank&) = delete;
     Plank& operator=(const Plank&) = delete;
 };

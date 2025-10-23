@@ -11,8 +11,10 @@ class Counter : public Obstacle{
     private:
         int _count = 0;
         Obstacle *_next;
+        bool _destroy = false;
     public:
         Counter(Obstacle* next);
+        ~Counter() override;
         Counter(const Counter&) = delete;
         Counter& operator=(const Counter&) = delete;
         void receivesPuck() override;

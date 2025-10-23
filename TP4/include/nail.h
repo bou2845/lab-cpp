@@ -8,7 +8,15 @@
  */
 class Nail : public Obstacle {
     private:
+        Obstacle* _nextLEFT;
+        Obstacle* _nextRIGHT;
+        bool _destroyLEFT = false;
+        bool _destroyRIGHT = false;
     public:
+        Nail(Obstacle* nextLEFT, Obstacle* nextRIGHT);
+        ~Nail() override;
+        Nail(const Nail&) = delete;
+        Nail& operator=(const Nail&) = delete;
         void receivesPuck() override ;
 };
 
