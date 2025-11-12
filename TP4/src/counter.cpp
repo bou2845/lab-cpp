@@ -1,5 +1,6 @@
 #include "counter.h"
-
+#include "plank.h"
+#include <thread>
 Counter::Counter(Obstacle* next) : _next(next), _destroy(false) {
     if (next != nullptr  && next->IsOrphan()) {
         _next->adopt();
@@ -14,9 +15,9 @@ Counter::~Counter() {
 }
 
 void Counter::receivesPuck() {
-    afficherGrille(0);   
-    std::this_thread::sleep_for(std::chrono::milliseconds(1000));
-
+    if (_owner) {
+        _owner->showGrille(0);
+    }
     _count++;
 }
 int Counter::getCount() const {
