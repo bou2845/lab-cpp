@@ -24,8 +24,8 @@ private:
     Counter* _lastCounter;
     std::vector<std::string> _grille; 
     void buildGrille(); 
-    bool _showGrille = false;
-    int _nbLaunches = 1;
+    int _nbLaunches =1;
+    bool _showGrille= false;
 public:
     Plank(int nbCounters, int nbLaunches=1,bool showGrille = false);
     ~Plank();

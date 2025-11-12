@@ -31,7 +31,7 @@ void Plank::createObstacles() {
         
         std::vector<Obstacle*> rangeeSuivante;
         
-        for (int i = 0; i < rangeeActuelle.size() - 1; ++i) {
+        for (size_t i = 0; i < rangeeActuelle.size() - 1; ++i) {
             
             Obstacle* gauche = rangeeActuelle[i];
             Obstacle* droit = rangeeActuelle[i+1];
@@ -105,10 +105,10 @@ void Plank::showGrille(int increment) {
         return;
     }
     system("clear");
-    static int depthIndex = 0;
+    static size_t depthIndex = 0;
     static int columnPlace = (_nbCounters -1) ;
     columnPlace += increment;
-    for (int i = 0; i < _grille.size(); ++i) {
+    for (size_t i = 0; i < _grille.size(); ++i) {
         std::string row = _grille[i];
         if (i == depthIndex) {
             row[columnPlace] = 'o';
