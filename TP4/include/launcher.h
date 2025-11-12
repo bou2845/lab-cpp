@@ -1,8 +1,7 @@
 #ifndef LAUNCHER_H
 #define LAUNCHER_H
-#include <iostream>
-#include "obstacle.h"
 
+class Obstacle;
 /**
  * @class Launcher
  * @brief Représente un lanceur de palet

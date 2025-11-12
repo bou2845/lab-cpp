@@ -1,4 +1,5 @@
 #include "nail.h"
+#include "plank.h"
 
 Nail::Nail(Obstacle* nextLEFT, Obstacle* nextRIGHT) : _nextLEFT(nextLEFT), _nextRIGHT(nextRIGHT) {
     if(_nextLEFT != nullptr && _nextLEFT->IsOrphan()) {
@@ -23,14 +24,16 @@ Nail::~Nail() {
 void Nail::receivesPuck() {
     if (rand() % 2 == 0) {
         if (_nextLEFT) {
-            afficherGrille(-1);   
-            std::this_thread::sleep_for(std::chrono::milliseconds(1000));
+            if (_owner) {
+                _owner->showGrille(-1);
+            }
             _nextLEFT->receivesPuck();
         }
     } else {
         if (_nextRIGHT) {
-            afficherGrille(+1);   
-            std::this_thread::sleep_for(std::chrono::milliseconds(1000));
+            if (_owner) {
+                _owner->showGrille(+1);
+            }
             _nextRIGHT->receivesPuck();
         }
     }

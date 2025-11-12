@@ -3,6 +3,7 @@
 
 #include <iostream>
 
+class Plank;
 /**
  * @class Obstacle
  * @brief Représente un obstacle dans l'environnement
@@ -16,8 +17,12 @@ class Obstacle {
         virtual void receivesPuck() = 0;
         bool IsOrphan() const; 
         void adopt();
+        void setOwner(Plank* owner);
         Obstacle(const Obstacle&) = delete;
         Obstacle& operator=(const Obstacle&) = delete;
+
+    protected:
+        Plank* _owner= nullptr;
 };  
 
 #endif

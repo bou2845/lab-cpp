@@ -1,5 +1,5 @@
 #include "launcher.h"
-
+#include "obstacle.h"
 Launcher::Launcher(Obstacle* next) : _next(next), _destroy(false) {
     if(next != nullptr && next->IsOrphan()) {
         _next->adopt();
