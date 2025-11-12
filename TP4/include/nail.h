@@ -1,7 +1,15 @@
 #ifndef NAILS_H
 #define NAILS_H
+
 #include <iostream>
+#include <thread>
+#include <chrono>
+
 #include "obstacle.h"
+
+void afficherGrille(int increment);
+
+
 /**
  * @class Nail
  * @brief Représente un clou

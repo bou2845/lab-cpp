@@ -7,6 +7,8 @@
 #include "counter.h"
 #include "nail.h"
 
+void afficherGrille(int increment);
+
 /**
  * @class Plank
  * @brief Représente une planche en bois à clous 

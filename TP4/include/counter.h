@@ -2,7 +2,13 @@
 #define COUNTER_H
 
 #include <iostream>
+#include <thread>
+#include <chrono>
+
 #include "obstacle.h"
+
+void afficherGrille(int increment);
+
 /**
  * @class Counter
  * @brief Représente un compteur simple

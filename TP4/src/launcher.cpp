@@ -1,4 +1,4 @@
-#include    "launcher.h"
+#include "launcher.h"
 
 Launcher::Launcher(Obstacle* next) : _next(next), _destroy(false) {
     if(next != nullptr && next->IsOrphan()) {
@@ -12,6 +12,7 @@ Launcher::~Launcher() {
         delete _next;
     }
 }
+
 void Launcher::launch() {
     _next->receivesPuck();
 }

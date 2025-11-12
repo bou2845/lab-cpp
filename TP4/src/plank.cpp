@@ -45,8 +45,10 @@ void Plank::createObstacles() {
 
 void Plank::getResult() {
     // Lancer les palets
-    const int nbLancements = 1000;
+    const int nbLancements = 1;
     for (int i = 0; i < nbLancements; ++i) {
+        afficherGrille(0);
+        std::this_thread::sleep_for(std::chrono::milliseconds(1000));
         _launcher->launch();
     }
     
