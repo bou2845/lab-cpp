@@ -7,28 +7,30 @@
 
 ## Contenu du dossier
     .
+    ├── files.txt
     ├── include
-        └── plank.h
-        └── obstacle.h
-        └── counter.h
-        └── nail.h
+    │   ├── counter.h
+    │   ├── launcher.h
+    │   ├── nail.h
+    │   ├── obstacle.h
+    │   └── plank.h
     ├── Makefile
     ├── README.md
     └── src
-        └── main.cpp
+        ├── counter.cpp
+        ├── launcher.cpp
+        ├── main.cpp
+        ├── nail.cpp
+        ├── obstacle.cpp
         └── plank.cpp
-        └── obstacle.cpp
-        └── counter.cpp
-        └── nail.cpp
-
 
 ## Réponses aux questions
 
 ### Question 1
-Réponse
+C'est un arbre couvrant
 
 ### Question 2
-Réponse
+Le destructeur de la classe obstacle doit être virtuel
 
 ### Trace de valgrind 
 Réponse
